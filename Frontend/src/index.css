@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* ══════════════════════════════════════════════
+   CUSTOM THEME
+══════════════════════════════════════════════ */
+@theme {
+  --color-noir: #060606;
+  --color-noir-light: #0a0a0a;
+  --color-noir-card: #0f0f0f;
+  --color-border: #1e1e1e;
+  --color-border-light: #2a2a2a;
+  --color-cream: #ede9e1;
+  --color-gold: #e8d9b8;
+  --color-hero-bg: #f0ede6;
+  --color-muted: #888;
+  --color-muted-dark: #666;
+  --color-muted-darker: #444;
+  --color-surface: #111;
+  --color-surface-light: #161616;
+
+  --font-bebas: 'Bebas Neue', sans-serif;
+  --font-cormorant: 'Cormorant Garamond', serif;
+  --font-montserrat: 'Montserrat', sans-serif;
+  --font-space: 'Space Mono', monospace;
+}
+
+/* ══════════════════════════════════════════════
+   BASE
+══════════════════════════════════════════════ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-noir);
+  color: var(--color-cream);
+  font-family: var(--font-montserrat);
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { text-decoration: none; }
+
+/* ══════════════════════════════════════════════
+   MARQUEE ANIMATION
+══════════════════════════════════════════════ */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee-fast {
+  animation: marquee 20s linear infinite;
+}

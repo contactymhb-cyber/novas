@@ -1,0 +1,77 @@
+import { motion } from 'motion/react'
+import { Link } from 'react-router-dom'
+
+export default function Hero() {
+  return (
+    <section className="relative bg-hero-bg min-h-[96vh] grid grid-cols-[55%_45%] overflow-hidden max-lg:grid-cols-[1fr_1fr] max-md:flex max-md:flex-col max-md:min-h-auto">
+      {/* Image */}
+      <div className="relative overflow-hidden bg-[url('https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=1200&q=90')] bg-[center_15%] bg-cover max-md:h-[52vw] max-md:min-h-[200px]">
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-hero-bg max-md:bg-gradient-to-b max-md:from-transparent max-md:via-transparent max-md:to-hero-bg" />
+      </div>
+
+      {/* Text */}
+      <div className="flex flex-col justify-center bg-hero-bg relative overflow-hidden px-12 py-20 max-lg:px-10 max-lg:py-[52px] max-md:px-[18px] max-md:py-7 max-md:pb-10">
+        {/* Watermark */}
+        <span className="absolute right-[-12px] bottom-[-10px] font-bebas text-[clamp(100px,15vw,180px)] leading-[.88] text-transparent [-webkit-text-stroke:1px_rgba(0,0,0,0.06)] select-none pointer-events-none whitespace-nowrap max-lg:hidden">
+          NOVA X
+        </span>
+
+        <motion.div
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="font-space text-[9px] tracking-[.28em] text-[#999] uppercase mb-[14px] flex items-center gap-[14px] max-md:text-[8px] max-md:mb-[10px]"
+        >
+          <span className="w-7 h-px bg-[#ccc]" />
+          Collection SS26
+        </motion.div>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.3 }}
+          className="font-bebas text-[clamp(56px,7.5vw,96px)] leading-[.92] tracking-[.04em] text-surface mb-5 relative z-[1] max-md:text-[clamp(40px,12vw,64px)] max-md:mb-[14px]"
+        >
+          REDEFINE
+          <span className="block text-transparent [-webkit-text-stroke:2px_#111]">YOUR STYLE</span>
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.5 }}
+          className="text-xs font-light text-muted-dark leading-[1.9] tracking-[.1em] mb-9 max-w-[340px] max-md:text-[11px] max-md:max-w-full max-md:mb-[22px]"
+        >
+          Pièces intemporelles. Confection européenne.<br />
+          Éditions limitées sans réassort.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.7 }}
+          className="flex gap-3 items-center flex-wrap max-md:flex-col max-md:items-stretch max-md:gap-[10px]"
+        >
+          <Link
+            to="/shop"
+            className="bg-surface text-white px-[42px] py-[14px] text-[10px] font-bold tracking-[.24em] uppercase inline-block transition-colors hover:bg-[#333] max-md:text-center"
+          >
+            Découvrir
+          </Link>
+          <Link
+            to="/shop"
+            className="bg-transparent text-surface px-8 py-[13px] text-[10px] font-semibold tracking-[.2em] uppercase border border-[#ccc] inline-block transition-all hover:border-surface max-md:text-center"
+          >
+            Lookbook
+          </Link>
+        </motion.div>
+
+        {/* Scroll indicator */}
+        <div className="absolute bottom-8 right-12 z-[2] flex items-center gap-[10px] max-md:hidden">
+          <span className="font-space text-[8px] tracking-[.2em] text-[#aaa] uppercase">Scroll</span>
+          <div className="w-9 h-px bg-gradient-to-r from-[#bbb] to-transparent" />
+        </div>
+      </div>
+    </section>
+  )
+}
