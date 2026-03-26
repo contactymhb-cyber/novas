@@ -10,7 +10,7 @@ export default function Hero() {
       </div>
 
       {/* Text */}
-      <div className="flex flex-col justify-center bg-hero-bg relative overflow-hidden px-12 py-20 max-lg:px-10 max-lg:py-[52px] max-md:px-[18px] max-md:py-7 max-md:pb-10">
+      <div className="flex flex-col justify-center bg-hero-bg relative overflow-hidden px-[3.4vw] py-[8vh] max-lg:px-[2.8vw] max-lg:py-[5vh] max-md:px-[18px] max-md:py-[3vh] max-md:pb-[4.5vh]">
         {/* Watermark */}
         <span className="absolute right-[-12px] bottom-[-10px] font-bebas text-[clamp(100px,15vw,180px)] leading-[.88] text-transparent [-webkit-text-stroke:1px_rgba(0,0,0,0.06)] select-none pointer-events-none whitespace-nowrap max-lg:hidden">
           NOVA X
@@ -20,7 +20,7 @@ export default function Hero() {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="font-space text-[9px] tracking-[.28em] text-[#999] uppercase mb-[14px] flex items-center gap-[14px] max-md:text-[8px] max-md:mb-[10px]"
+          className="font-space text-[1.3vh] tracking-[.28em] text-[#999] uppercase mb-[1.6vh] flex items-center gap-[14px] max-md:text-[1.1vh] max-md:mb-[1.2vh]"
         >
           <span className="w-7 h-px bg-[#ccc]" />
           Collection SS26
@@ -40,7 +40,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5 }}
-          className="text-xs font-light text-muted-dark leading-[1.9] tracking-[.1em] mb-9 max-w-[340px] max-md:text-[11px] max-md:max-w-full max-md:mb-[22px]"
+          className="text-[1.5vh] font-light text-muted-dark leading-[1.9] tracking-[.1em] mb-[4vh] max-w-[340px] max-md:text-[1.4vh] max-md:max-w-full max-md:mb-[2.5vh]"
         >
           Pièces intemporelles. Confection européenne.<br />
           Éditions limitées sans réassort.
@@ -54,13 +54,13 @@ export default function Hero() {
         >
           <Link
             to="/shop"
-            className="bg-surface text-white px-[42px] py-[14px] text-[10px] font-bold tracking-[.24em] uppercase inline-block transition-colors hover:bg-[#333] max-md:text-center"
+            className="bg-surface text-white px-[3vw] py-[1.8vh] text-[1.4vh] font-bold tracking-[.24em] uppercase inline-block transition-colors hover:bg-[#333] max-md:text-center"
           >
             Découvrir
           </Link>
           <Link
             to="/shop"
-            className="bg-transparent text-surface px-8 py-[13px] text-[10px] font-semibold tracking-[.2em] uppercase border border-[#ccc] inline-block transition-all hover:border-surface max-md:text-center"
+            className="bg-transparent text-surface px-[2.5vw] py-[1.6vh] text-[1.4vh] font-semibold tracking-[.2em] uppercase border border-[#ccc] inline-block transition-all hover:border-surface max-md:text-center"
           >
             Lookbook
           </Link>
@@ -68,7 +68,7 @@ export default function Hero() {
 
         {/* Scroll indicator */}
         <div className="absolute bottom-8 right-12 z-[2] flex items-center gap-[10px] max-md:hidden">
-          <span className="font-space text-[8px] tracking-[.2em] text-[#aaa] uppercase">Scroll</span>
+          <span className="font-space text-[1.1vh] tracking-[.2em] text-[#aaa] uppercase">Scroll</span>
           <div className="w-9 h-px bg-gradient-to-r from-[#bbb] to-transparent" />
         </div>
       </div>

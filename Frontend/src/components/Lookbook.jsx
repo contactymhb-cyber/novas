@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 
 export default function Lookbook() {
   return (
-    <div className="grid grid-cols-2 min-h-[520px] border-t border-border group max-md:flex max-md:flex-col max-md:min-h-auto">
+    <div className="grid grid-cols-2 min-h-[54vh] border-t border-border group max-md:flex max-md:flex-col max-md:min-h-auto">
       {/* Image */}
       <div className="overflow-hidden max-md:h-[52vw]">
         <img
@@ -19,25 +19,25 @@ export default function Lookbook() {
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.7 }}
-        className="px-16 py-20 flex flex-col justify-center bg-gradient-to-br from-[#0e0c0a] to-[#060605] border-l border-border max-lg:px-9 max-lg:py-12 max-md:px-4 max-md:py-8 max-md:pb-10 max-md:border-l-0 max-md:border-t max-md:border-border"
+        className="px-[3.4vw] py-[8vh] flex flex-col justify-center bg-gradient-to-br from-[#0e0c0a] to-[#060605] border-l border-border max-lg:px-[2.5vw] max-lg:py-[5vh] max-md:px-5 max-md:py-[3.5vh] max-md:pb-[4.5vh] max-md:border-l-0 max-md:border-t max-md:border-border"
       >
-        <div className="font-space text-[9px] tracking-[.26em] text-gold uppercase mb-[18px] flex items-center gap-[14px]">
+        <div className="font-space text-[1.3vh] tracking-[.26em] text-gold uppercase mb-[2vh] flex items-center gap-[14px]">
           <span className="w-6 h-px bg-gold" />
           Lookbook SS26
         </div>
 
-        <h3 className="font-cormorant text-[clamp(24px,3.2vw,40px)] font-light leading-[1.3] text-cream mb-[14px] tracking-[.02em] max-md:text-[clamp(20px,6vw,28px)]">
+        <h3 className="font-cormorant text-[clamp(24px,3.2vw,40px)] font-light leading-[1.3] text-cream mb-[1.5vh] tracking-[.02em] max-md:text-[clamp(20px,6vw,28px)]">
           L'élégance naît de la <em className="italic text-gold">simplicité</em>
         </h3>
 
-        <p className="text-[11px] font-light text-muted leading-[2] tracking-[.08em] mb-8 max-w-[360px] max-md:max-w-full max-md:mb-6">
+        <p className="text-[1.5vh] font-light text-muted leading-[2] tracking-[.08em] mb-[3.5vh] max-w-[360px] max-md:max-w-full max-md:mb-[3vh]">
           Découvrez notre vision pour la saison. Des silhouettes épurées,
           des matières nobles, une attitude résolument contemporaine.
         </p>
 
         <Link
           to="/shop"
-          className="border border-gold text-gold bg-transparent px-10 py-[13px] text-[10px] font-semibold tracking-[.22em] uppercase inline-block transition-all duration-300 hover:bg-gold hover:text-black self-start"
+          className="border border-gold text-gold bg-transparent px-[2.8vw] py-[1.6vh] text-[1.4vh] font-semibold tracking-[.22em] uppercase inline-block transition-all duration-300 hover:bg-gold hover:text-black self-start"
         >
           Explorer
         </Link>

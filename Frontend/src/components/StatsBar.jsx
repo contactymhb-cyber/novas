@@ -17,12 +17,12 @@ export default function StatsBar() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: i * 0.1 }}
-          className={`py-[22px] px-4 text-center border-r border-border last:border-r-0 max-lg:[&:nth-child(2)]:border-r-0 max-lg:[&:nth-child(3)]:border-t max-lg:[&:nth-child(3)]:border-border max-lg:[&:nth-child(4)]:border-t max-lg:[&:nth-child(4)]:border-border max-md:py-[18px] max-md:px-3`}
+          className={`py-[2.8vh] px-[1.2vw] text-center border-r border-border last:border-r-0 max-lg:[&:nth-child(2)]:border-r-0 max-lg:[&:nth-child(3)]:border-t max-lg:[&:nth-child(3)]:border-border max-lg:[&:nth-child(4)]:border-t max-lg:[&:nth-child(4)]:border-border max-md:py-[2vh] max-md:px-[2vw]`}
         >
-          <span className="font-bebas text-[32px] tracking-[.06em] text-gold block leading-none max-md:text-[26px]">
+          <span className="font-bebas text-[3.6vh] tracking-[.06em] text-gold block leading-none max-md:text-[3vh]">
             {stat.number}
           </span>
-          <span className="font-space text-[7px] tracking-[.18em] text-muted-dark uppercase block mt-[5px]">
+          <span className="font-space text-[1.2vh] tracking-[.18em] text-muted-dark uppercase block mt-[0.6vh]">
             {stat.label}
           </span>
         </motion.div>

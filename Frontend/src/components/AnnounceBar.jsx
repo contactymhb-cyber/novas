@@ -7,22 +7,33 @@ const messages = [
   { text: 'Éditions limitées — ', highlight: 'Sans réassort' },
 ]
 
-export default function AnnounceBar() {
-  const doubled = [...messages, ...messages]
-
+function MessageSet() {
   return (
-    <div className="bg-noir-card border-b border-border overflow-hidden whitespace-nowrap py-[11px]">
-      <div className="inline-flex animate-marquee">
-        {doubled.map((msg, i) => (
-          <span
-            key={i}
-            className="font-space text-[9px] tracking-[.22em] text-muted uppercase px-[52px]"
-          >
-            {msg.text}
-            <b className="text-gold font-normal">{msg.highlight}</b>
-            {msg.suffix || ''}
-          </span>
-        ))}
+    <>
+      {messages.map((msg, i) => (
+        <span
+          key={i}
+          className="font-space text-[1.3vh] tracking-[.22em] text-muted uppercase px-[3.5vw] shrink-0"
+        >
+          {msg.text}
+          <b className="text-gold font-normal">{msg.highlight}</b>
+          {msg.suffix || ''}
+        </span>
+      ))}
+    </>
+  )
+}
+
+export default function AnnounceBar() {
+  return (
+    <div className="bg-noir-card border-b border-border overflow-hidden whitespace-nowrap py-[1.4vh] min-h-[32px]">
+      <div className="inline-flex animate-marquee w-max">
+        <div className="inline-flex shrink-0">
+          <MessageSet />
+        </div>
+        <div className="inline-flex shrink-0">
+          <MessageSet />
+        </div>
       </div>
     </div>
   )

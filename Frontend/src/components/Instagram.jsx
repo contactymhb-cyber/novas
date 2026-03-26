@@ -9,9 +9,9 @@ export default function Instagram() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="text-center pt-[72px] px-[52px] pb-7 max-md:pt-10 max-md:px-4 max-md:pb-[18px]"
+        className="text-center pt-[8vh] px-[3.4vw] pb-[3vh] max-md:pt-[4.5vh] max-md:px-5 max-md:pb-[2vh]"
       >
-        <p className="font-space text-[9px] tracking-[.24em] text-[#777] uppercase mb-2">
+        <p className="font-space text-[1.3vh] tracking-[.24em] text-[#777] uppercase mb-[0.8vh]">
           @novax.studio
         </p>
         <h3 className="font-cormorant text-[clamp(22px,3vw,34px)] font-light tracking-[.06em] text-cream">
@@ -19,7 +19,7 @@ export default function Instagram() {
         </h3>
       </motion.div>
 
-      <div className="grid grid-cols-6 gap-px bg-surface-light h-[200px] max-lg:grid-cols-3 max-lg:h-[240px] max-md:grid-cols-3 max-md:h-auto">
+      <div className="grid grid-cols-6 gap-px bg-surface-light h-[22vh] max-lg:grid-cols-3 max-lg:h-[26vh] max-md:grid-cols-3 max-md:h-auto">
         {instagramImages.map((src, i) => (
           <motion.a
             key={i}

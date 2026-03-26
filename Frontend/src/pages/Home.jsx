@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react'
 import Hero from '../components/Hero'
 import StatsBar from '../components/StatsBar'
 import SectionHeader from '../components/SectionHeader'
@@ -6,9 +7,21 @@ import Marquee from '../components/Marquee'
 import Lookbook from '../components/Lookbook'
 import Instagram from '../components/Instagram'
 import Newsletter from '../components/Newsletter'
-import { products, bestSellers } from '../data/products'
+import { fetchItems } from '../api/items'
 
 export default function Home() {
+  const [products, setProducts] = useState([])
+  const [bestSellers, setBestSellers] = useState([])
+
+  useEffect(() => {
+    fetchItems().then((all) => {
+      const nouveautes = all.filter((p) => p.badge === 'new')
+      const featured = all.filter((p) => p.featured)
+      const rest = all.filter((p) => p.badge !== 'new' && !p.featured)
+      setProducts(nouveautes.length > 0 ? nouveautes : all.slice(0, 4))
+      setBestSellers(featured.length > 0 ? featured : rest.slice(0, 3))
+    }).catch(() => {})
+  }, [])
   return (
     <>
       <Hero />
