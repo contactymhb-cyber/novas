@@ -17,7 +17,7 @@ export default function StatsBar() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: i * 0.1 }}
-          className={`py-[2.8vh] px-[1.2vw] text-center border-r border-border last:border-r-0 max-lg:[&:nth-child(2)]:border-r-0 max-lg:[&:nth-child(3)]:border-t max-lg:[&:nth-child(3)]:border-border max-lg:[&:nth-child(4)]:border-t max-lg:[&:nth-child(4)]:border-border max-md:py-[2vh] max-md:px-[2vw]`}
+          className={`py-[2.8vh] px-[1.2vw] text-center border-r border-border last:border-r-0 max-lg:nth-2:border-r-0 max-lg:nth-3:border-t max-lg:nth-3:border-border max-lg:nth-4:border-t max-lg:nth-4:border-border max-md:py-[2vh] max-md:px-[2vw]`}
         >
           <span className="font-bebas text-[3.6vh] tracking-[.06em] text-gold block leading-none max-md:text-[3vh]">
             {stat.number}

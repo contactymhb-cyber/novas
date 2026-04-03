@@ -127,21 +127,21 @@ export default function Inventaire() {
   const isModalOpen = editing !== null || showAdd
 
   const inputClass =
-    'w-full px-3 py-2 text-[11px] tracking-[.04em] border border-border bg-noir text-cream outline-none font-montserrat focus:border-gold transition-colors placeholder:text-muted-darker'
+    'w-full px-[1.1vh] py-[0.8vh] text-[1vh] tracking-[.04em] border border-border bg-noir text-cream outline-none font-montserrat focus:border-gold transition-colors placeholder:text-muted-darker'
 
   return (
-    <div className="p-8 max-md:p-5">
+    <div className="p-[3vh] max-md:p-[1.9vh]">
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
       >
-        <div className="flex items-center justify-between mb-8 gap-4 flex-wrap">
+        <div className="flex items-center justify-between mb-[3vh] gap-[1.5vh] flex-wrap">
           <div>
-            <h1 className="font-bebas text-[clamp(32px,4vw,48px)] tracking-[.06em] text-cream leading-none mb-1">
+            <h1 className="font-bebas text-[4vh] tracking-[.06em] text-cream leading-none mb-[0.4vh]">
               Inventaire
             </h1>
-            <p className="font-space text-[9px] tracking-[.2em] text-muted uppercase">
+            <p className="font-space text-[2vh] tracking-[.2em] text-muted uppercase">
               {products.length} produits
             </p>
           </div>
@@ -151,20 +151,24 @@ export default function Inventaire() {
               setEditing(null)
               setFormData(emptyProduct)
             }}
-            className="bg-gold text-black px-6 py-3 text-[10px] font-bold tracking-[.2em] uppercase border-none cursor-pointer transition-all duration-200 hover:bg-cream font-montserrat"
+            className="bg-gold text-black px-[2.2vh] py-[1.5vh] text-[1.5vh] font-bold tracking-[.2em] uppercase border-none cursor-pointer transition-all duration-200 hover:bg-cream font-montserrat"
           >
             + Ajouter un produit
           </button>
         </div>
 
         {/* Full-width product table */}
-        <div className="bg-gradient-to-br from-[#0e0c0a] to-noir border border-border overflow-hidden">
+        <div className="bg-linear-to-br from-[#0e0c0a] to-noir border border-border overflow-hidden">
+          <div className="px-[2.2vh] py-[1.5vh] border-b border-border flex items-center justify-between">
+            <h2 className="font-bebas text-[3vh] tracking-[.06em] text-cream">Catalogue produits</h2>
+            <span className="font-space text-[1.5vh] tracking-[.14em] text-muted-dark uppercase">{products.length} articles</span>
+          </div>
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
                 <tr className="border-b border-border">
                   {['Produit', 'Stock', 'Prix', 'Catégorie', 'Badge', 'Actions'].map((h) => (
-                    <th key={h} className="px-5 py-3 text-left font-space text-[8px] tracking-[.18em] text-muted-dark uppercase font-medium">
+                    <th key={h} className="px-[2.2vh] py-[1.1vh] text-center font-space text-[2vh] tracking-[.18em] text-muted-dark uppercase font-medium">
                       {h}
                     </th>
                   ))}
@@ -181,51 +185,51 @@ export default function Inventaire() {
                       exit={{ opacity: 0, height: 0 }}
                       className="border-b border-border/50 hover:bg-surface/20 transition-colors"
                     >
-                      <td className="px-5 py-3">
-                        <div className="flex items-center gap-3">
+                      <td className="px-[2.2vh] py-[1.5vh]">
+                        <div className="flex items-center gap-[1.1vh]">
                           <div className="w-10 h-12 bg-surface rounded-sm overflow-hidden shrink-0">
                             <img src={p.image} alt={p.name} className="w-full h-full object-contain p-0.5" />
                           </div>
                           <div>
-                            <p className="text-[11px] font-semibold tracking-[.06em] text-cream">{p.name}</p>
-                            <p className="font-space text-[8px] text-muted-dark tracking-[.08em]">{p.subtitle}</p>
+                            <p className="text-[1.5vh] font-semibold tracking-[.06em] text-cream">{p.name}</p>
+                            <p className="font-space text-[1.5vh] text-muted-dark tracking-[.08em]">{p.subtitle}</p>
                           </div>
                         </div>
                       </td>
-                      <td className="px-5 py-3">
-                        <span className={`font-space text-[11px] tracking-[.06em] ${p.stock < 10 ? 'text-red-400' : 'text-cream'}`}>
+                      <td className="px-[2.2vh] py-[1.5vh] text-center">
+                        <span className={`font-space text-[1.5vh] tracking-[.06em] ${p.stock < 10 ? 'text-red-400' : 'text-cream'}`}>
                           {p.stock}
                         </span>
                       </td>
-                      <td className="px-5 py-3">
-                        <span className="font-bebas text-[18px] text-cream">{p.price}€</span>
+                      <td className="px-[2.2vh] py-[1.5vh] text-center">
+                        <span className="font-bebas text-[1.7vh] text-cream">{p.price}€</span>
                         {p.oldPrice && (
-                          <s className="font-bebas text-[14px] text-muted-darker ml-1">{p.oldPrice}€</s>
+                          <s className="font-bebas text-[1.3vh] text-muted-darker ml-[0.4vh]">{p.oldPrice}€</s>
                         )}
                       </td>
-                      <td className="px-5 py-3">
-                        <span className="font-space text-[9px] tracking-[.1em] text-muted uppercase">{p.category}</span>
+                      <td className="px-[2.2vh] py-[1.5vh] text-center">
+                        <span className="font-space text-[1.5vh] tracking-widest text-muted uppercase">{p.category}</span>
                       </td>
-                      <td className="px-5 py-3">
+                      <td className="px-[2.2vh] py-[1.5vh] text-center">
                         {p.badge && (
-                          <span className={`font-space text-[7px] tracking-[.14em] px-2 py-1 uppercase border ${
+                          <span className={`font-space text-[0.7vh] tracking-[.14em] px-[0.8vh] py-[0.4vh] uppercase border ${
                             p.badge === 'new' ? 'border-gold text-gold' : 'border-[#333] text-[#555]'
                           }`}>
                             {p.badge === 'new' ? 'New' : 'Soldé'}
                           </span>
                         )}
                       </td>
-                      <td className="px-5 py-3">
-                        <div className="flex gap-2">
+                      <td className="px-[2.2vh] py-[1.5vh] text-center">
+                        <div className="flex gap-[0.8vh] justify-center">
                           <button
                             onClick={() => handleEdit(p)}
-                            className="font-space text-[8px] tracking-[.12em] text-gold uppercase bg-transparent border border-gold px-3 py-1.5 cursor-pointer transition-all hover:bg-gold hover:text-black"
+                            className="font-space text-[1.5vh] tracking-[.12em] text-gold uppercase bg-transparent border border-gold px-[1.1vh] py-[0.6vh] cursor-pointer transition-all hover:bg-gold hover:text-black"
                           >
                             Modifier
                           </button>
                           <button
                             onClick={() => handleDelete(p.id)}
-                            className="font-space text-[8px] tracking-[.12em] text-muted-dark uppercase bg-transparent border border-border-light px-3 py-1.5 cursor-pointer transition-all hover:border-red-400 hover:text-red-400"
+                            className="font-space text-[1.5vh] tracking-[.12em] text-muted-dark uppercase bg-transparent border border-border-light px-[1.1vh] py-[0.6vh] cursor-pointer transition-all hover:border-red-400 hover:text-red-400"
                           >
                             Suppr.
                           </button>
@@ -247,7 +251,7 @@ export default function Inventaire() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center p-[1.5vh]"
             onClick={closeModal}
           >
             <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
@@ -256,49 +260,49 @@ export default function Inventaire() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.2 }}
-              className="relative bg-noir-card border border-border p-8 w-full max-w-[520px] max-h-[85vh] overflow-y-auto"
+              className="relative bg-noir-card border border-border p-[3vh] w-full max-w-130 max-h-[85vh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 onClick={closeModal}
-                className="absolute top-4 right-4 text-[18px] text-muted hover:text-cream bg-transparent border-none cursor-pointer transition-colors"
+                className="absolute top-4 right-4 text-[1.7vh] text-muted hover:text-cream bg-transparent border-none cursor-pointer transition-colors"
               >
                 ×
               </button>
 
-              <h3 className="font-bebas text-[28px] tracking-[.06em] text-cream mb-1">
+              <h3 className="font-bebas text-[2.6vh] tracking-[.06em] text-cream mb-[0.4vh]">
                 {showAdd ? 'Nouveau produit' : 'Modifier le produit'}
               </h3>
-              <p className="font-space text-[8px] tracking-[.14em] text-muted-dark uppercase mb-6">
+              <p className="font-space text-[0.8vh] tracking-[.14em] text-muted-dark uppercase mb-[2.2vh]">
                 {showAdd ? 'Remplissez les informations' : formData.name}
               </p>
 
-              <div className="space-y-4">
+              <div className="space-y-[1.5vh]">
                 <div>
-                  <label className="font-space text-[8px] tracking-[.14em] text-muted-dark uppercase block mb-1.5">Référence</label>
+                  <label className="font-space text-[0.8vh] tracking-[.14em] text-muted-dark uppercase block mb-[0.6vh]">Référence</label>
                   <input value={formData.reference} onChange={(e) => handleChange('reference', e.target.value)} className={inputClass} placeholder="NX-TEE-001" />
                 </div>
                 <div>
-                  <label className="font-space text-[8px] tracking-[.14em] text-muted-dark uppercase block mb-1.5">Nom</label>
+                  <label className="font-space text-[0.8vh] tracking-[.14em] text-muted-dark uppercase block mb-[0.6vh]">Nom</label>
                   <input value={formData.name} onChange={(e) => handleChange('name', e.target.value)} className={inputClass} placeholder="Nom du produit" />
                 </div>
                 <div>
-                  <label className="font-space text-[8px] tracking-[.14em] text-muted-dark uppercase block mb-1.5">Sous-titre</label>
+                  <label className="font-space text-[0.8vh] tracking-[.14em] text-muted-dark uppercase block mb-[0.6vh]">Sous-titre</label>
                   <input value={formData.subtitle} onChange={(e) => handleChange('subtitle', e.target.value)} className={inputClass} placeholder="Sous-titre" />
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-[1.1vh]">
                   <div>
-                    <label className="font-space text-[8px] tracking-[.14em] text-muted-dark uppercase block mb-1.5">Prix (€)</label>
+                    <label className="font-space text-[0.8vh] tracking-[.14em] text-muted-dark uppercase block mb-[0.6vh]">Prix (€)</label>
                     <input type="number" value={formData.price} onChange={(e) => handleChange('price', e.target.value)} className={inputClass} placeholder="0" />
                   </div>
                   <div>
-                    <label className="font-space text-[8px] tracking-[.14em] text-muted-dark uppercase block mb-1.5">Ancien prix</label>
+                    <label className="font-space text-[0.8vh] tracking-[.14em] text-muted-dark uppercase block mb-[0.6vh]">Ancien prix</label>
                     <input type="number" value={formData.oldPrice} onChange={(e) => handleChange('oldPrice', e.target.value)} className={inputClass} placeholder="—" />
                   </div>
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-[1.1vh]">
                   <div>
-                    <label className="font-space text-[8px] tracking-[.14em] text-muted-dark uppercase block mb-1.5">Catégorie</label>
+                    <label className="font-space text-[0.8vh] tracking-[.14em] text-muted-dark uppercase block mb-[0.6vh]">Catégorie</label>
                     <select value={formData.category} onChange={(e) => handleChange('category', e.target.value)} className={inputClass}>
                       <option value="">Choisir</option>
                       {['tops', 'bottoms', 'outerwear', 'accessories', 'sets'].map((c) => (
@@ -307,7 +311,7 @@ export default function Inventaire() {
                     </select>
                   </div>
                   <div>
-                    <label className="font-space text-[8px] tracking-[.14em] text-muted-dark uppercase block mb-1.5">Badge</label>
+                    <label className="font-space text-[0.8vh] tracking-[.14em] text-muted-dark uppercase block mb-[0.6vh]">Badge</label>
                     <select value={formData.badge} onChange={(e) => handleChange('badge', e.target.value)} className={inputClass}>
                       <option value="">Aucun</option>
                       <option value="new">New</option>
@@ -316,38 +320,42 @@ export default function Inventaire() {
                   </div>
                 </div>
                 <div>
-                  <label className="font-space text-[8px] tracking-[.14em] text-muted-dark uppercase block mb-1.5">Image</label>
+                  <label className="font-space text-[0.8vh] tracking-[.14em] text-muted-dark uppercase block mb-[0.6vh]">Image</label>
                   <input type="file" accept="image/*" onChange={(e) => setImageFile(e.target.files[0])} className={inputClass} />
                 </div>
                 {imageFile && (
                   <div className="w-full h-32 bg-surface border border-border overflow-hidden">
-                    <img src={URL.createObjectURL(imageFile)} alt="Preview" className="w-full h-full object-contain p-2" />
+                    <img src={URL.createObjectURL(imageFile)} alt="Preview" className="w-full h-full object-contain p-[0.8vh]" />
                   </div>
                 )}
                 <div>
-                  <label className="font-space text-[8px] tracking-[.14em] text-muted-dark uppercase block mb-1.5">Description</label>
+                  <label className="font-space text-[0.8vh] tracking-[.14em] text-muted-dark uppercase block mb-[0.6vh]">Description</label>
                   <textarea value={formData.description} onChange={(e) => handleChange('description', e.target.value)} rows={3} className={`${inputClass} resize-none`} placeholder="Description du produit" />
                 </div>
                 <div>
-                  <label className="font-space text-[8px] tracking-[.14em] text-muted-dark uppercase block mb-1.5">Tailles (séparées par ",")</label>
+                  <label className="font-space text-[0.8vh] tracking-[.14em] text-muted-dark uppercase block mb-[0.6vh]">Tailles (séparées par ",")</label>
                   <input value={formData.sizes} onChange={(e) => handleChange('sizes', e.target.value)} className={inputClass} placeholder="XS, S, M, L, XL" />
                 </div>
                 <div>
-                  <label className="font-space text-[8px] tracking-[.14em] text-muted-dark uppercase block mb-1.5">Couleurs hex (séparées par ",")</label>
+                  <label className="font-space text-[0.8vh] tracking-[.14em] text-muted-dark uppercase block mb-[0.6vh]">Couleurs hex (séparées par ",")</label>
                   <input value={formData.colors} onChange={(e) => handleChange('colors', e.target.value)} className={inputClass} placeholder="#1a1a1a, #e8d9b8" />
                 </div>
+                <div>
+                  <label className="font-space text-[0.8vh] tracking-[.14em] text-muted-dark uppercase block mb-[0.6vh]">Stock</label>
+                  <input type="number" value={formData.stock} onChange={(e) => handleChange('stock', e.target.value)} className={inputClass} placeholder="0" />
+                </div>
 
-                <div className="flex gap-3 pt-2">
+                <div className="flex gap-[1.1vh] pt-[0.8vh]">
                   <button
                     onClick={showAdd ? handleAdd : handleSave}
                     disabled={saving}
-                    className="flex-1 bg-gold text-black py-3 text-[10px] font-bold tracking-[.2em] uppercase border-none cursor-pointer transition-all duration-200 hover:bg-cream font-montserrat disabled:opacity-50"
+                    className="flex-1 bg-gold text-black py-[1.1vh] text-[1vh] font-bold tracking-[.2em] uppercase border-none cursor-pointer transition-all duration-200 hover:bg-cream font-montserrat disabled:opacity-50"
                   >
                     {showAdd ? 'Ajouter' : 'Enregistrer'}
                   </button>
                   <button
                     onClick={closeModal}
-                    className="px-5 py-3 text-[10px] font-medium tracking-[.14em] text-muted uppercase bg-transparent border border-border-light cursor-pointer transition-all hover:border-cream hover:text-cream font-montserrat"
+                    className="px-[1.9vh] py-[1.1vh] text-[1vh] font-medium tracking-[.14em] text-muted uppercase bg-transparent border border-border-light cursor-pointer transition-all hover:border-cream hover:text-cream font-montserrat"
                   >
                     Annuler
                   </button>

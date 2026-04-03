@@ -10,7 +10,7 @@ export default function AuthModal({ isOpen, onClose }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-[300] flex items-center justify-center px-4"
+          className="fixed inset-0 z-300 flex items-center justify-center px-[1.5vh]"
           onClick={onClose}
         >
           {/* Backdrop */}
@@ -23,7 +23,7 @@ export default function AuthModal({ isOpen, onClose }) {
             exit={{ opacity: 0, y: 20, scale: 0.97 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-[420px] bg-gradient-to-br from-[#0e0c0a] to-noir border border-border p-[3.5vw] max-md:p-[5vw]"
+            className="relative w-full max-w-105 bg-linear-to-br from-[#0e0c0a] to-noir border border-border p-[3.5vw] max-md:p-[5vw]"
           >
             {/* Close */}
             <button

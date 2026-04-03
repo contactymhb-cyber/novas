@@ -11,7 +11,7 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="sticky top-0 z-[200] flex items-center h-[5.5vh] px-[3.4vh] bg-noir/97 backdrop-blur-[20px] border-b border-border max-md:px-[3vw] max-md:h-[5vh]">
+      <nav className="sticky top-0 z-200 flex items-center h-[5.5vh] px-[3.4vh] bg-noir/97 backdrop-blur-[20px] border-b border-border max-md:px-[3vw] max-md:h-[5vh]">
         {/* Left links */}
         <div className="flex gap-[4vw] items-center flex-1 max-md:hidden">
           <Link to="/" className="text-[1.4vh] font-medium tracking-[.2em] text-muted uppercase transition-colors hover:text-cream">
@@ -36,7 +36,7 @@ export default function Navbar() {
         </Link>
 
         {/* Right links */}
-        <div className="flex gap-9 items-center flex-1 justify-end max-md:gap-[10px]">
+        <div className="flex gap-[3.3vh] items-center flex-1 justify-end max-md:gap-2.5">
           {isLoggedIn ? (
             <Link to="/account" className="text-[1.4vh] font-medium tracking-[.2em] text-muted uppercase transition-colors hover:text-cream max-md:hidden">
               Compte
@@ -50,7 +50,7 @@ export default function Navbar() {
           {isLoggedIn && (
             <Link
               to="/cart"
-              className="text-[1.4vh] font-medium tracking-[.2em] text-muted uppercase border border-border-light px-[1.4vw] py-[0.8vh] min-h-[28px] flex items-center transition-all hover:border-gold hover:text-gold max-md:px-[3vw] max-md:text-[1.3vh]"
+              className="text-[1.4vh] font-medium tracking-[.2em] text-muted uppercase border border-border-light px-[1.4vw] py-[0.8vh] min-h-7 flex items-center transition-all hover:border-gold hover:text-gold max-md:px-[3vw] max-md:text-[1.3vh]"
             >
               Panier({totalItems})
             </Link>
@@ -59,7 +59,7 @@ export default function Navbar() {
           {/* Hamburger */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="hidden max-md:flex flex-col gap-[5px] w-5 cursor-pointer bg-transparent border-none"
+            className="hidden max-md:flex flex-col gap-1.25 w-5 cursor-pointer bg-transparent border-none"
           >
             <span className="h-[1.5px] bg-muted block w-full" />
             <span className="h-[1.5px] bg-muted block w-full" />
@@ -76,7 +76,7 @@ export default function Navbar() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed top-[4vh] min-top-[44px] left-0 right-0 z-[199] bg-noir border-b border-border overflow-hidden md:hidden"
+            className="fixed top-[4vh] min-top-[44px] left-0 right-0 z-199 bg-noir border-b border-border overflow-hidden md:hidden"
           >
             <div className="flex flex-col py-[3vh] px-[4vw] gap-[1.5vh]">
               {[

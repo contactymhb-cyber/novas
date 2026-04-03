@@ -30,7 +30,7 @@ export default function Cart() {
   }
 
   return (
-    <div className="min-h-screen px-[3.4vw] py-[6vh] max-lg:px-7 max-md:px-5 max-md:py-[4vh]">
+    <div className="min-h-screen px-[3.4vw] py-[6vh] max-lg:px-[2.6vh] max-md:px-[1.9vh] max-md:py-[4vh]">
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -48,9 +48,9 @@ export default function Cart() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center py-20"
+          className="text-center py-[7.4vh]"
         >
-          <p className="font-cormorant text-[clamp(24px,3vw,36px)] font-light text-cream mb-6">
+          <p className="font-cormorant text-[clamp(24px,3vw,36px)] font-light text-cream mb-[2.2vh]">
             Votre panier est <em className="italic text-gold">vide</em>
           </p>
           <Link
@@ -61,7 +61,7 @@ export default function Cart() {
           </Link>
         </motion.div>
       ) : (
-        <div className="grid grid-cols-[1fr_380px] gap-16 max-lg:grid-cols-1 max-lg:gap-10">
+        <div className="grid grid-cols-[1fr_380px] gap-[5.9vh] max-lg:grid-cols-1 max-lg:gap-[3.7vh]">
           {/* Items */}
           <div>
             {/* Header */}
@@ -83,18 +83,18 @@ export default function Cart() {
                   className="grid grid-cols-[2fr_1fr_1fr_1fr_auto] gap-[1vw] py-[2vh] border-b border-border items-center max-md:grid-cols-[80px_1fr] max-md:gap-[3vw]"
                 >
                   {/* Product */}
-                  <div className="flex items-center gap-4">
-                    <div className="w-[72px] h-[90px] bg-surface flex-shrink-0 overflow-hidden">
-                      <img src={item.image} alt={item.name} className="w-full h-full object-contain p-1" />
+                  <div className="flex items-center gap-[1.5vh]">
+                    <div className="w-18 h-22.5 bg-surface shrink-0 overflow-hidden">
+                      <img src={item.image} alt={item.name} className="w-full h-full object-contain p-[0.4vh]" />
                     </div>
                     <div>
-                      <p className="text-[1.4vh] font-semibold tracking-[.1em] uppercase text-cream mb-[0.4vh]">{item.name}</p>
-                      <p className="font-space text-[1.1vh] text-muted-dark tracking-[.1em] uppercase">{item.subtitle}</p>
+                      <p className="text-[1.4vh] font-semibold tracking-widest uppercase text-cream mb-[0.4vh]">{item.name}</p>
+                      <p className="font-space text-[1.1vh] text-muted-dark tracking-widest uppercase">{item.subtitle}</p>
                     </div>
                   </div>
 
                   {/* Size */}
-                  <span className="font-space text-[1.4vh] text-cream tracking-[.1em] uppercase max-md:hidden">{item.size}</span>
+                  <span className="font-space text-[1.4vh] text-cream tracking-widest uppercase max-md:hidden">{item.size}</span>
 
                   {/* Price */}
                   <span className="font-bebas text-[2.3vh] text-cream tracking-[.04em] max-md:hidden">{item.price}€</span>
@@ -126,7 +126,7 @@ export default function Cart() {
 
                   {/* Mobile details */}
                   <div className="hidden max-md:flex max-md:flex-col max-md:gap-[0.8vh] max-md:col-span-1">
-                    <span className="font-space text-[1.3vh] text-muted-dark tracking-[.1em]">Taille: {item.size}</span>
+                    <span className="font-space text-[1.3vh] text-muted-dark tracking-widest">Taille: {item.size}</span>
                     <span className="font-bebas text-[2.1vh] text-cream">{item.price}€ × {item.quantity}</span>
                     <div className="flex gap-[0.6vh] mt-[0.4vh]">
                       <button
@@ -160,7 +160,7 @@ export default function Cart() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="bg-gradient-to-br from-[#0e0c0a] to-[#060605] border border-border p-8 h-fit sticky top-[8vh] max-md:p-6"
+            className="bg-linear-to-br from-[#0e0c0a] to-[#060605] border border-border p-[3vh] h-fit sticky top-[8vh] max-md:p-[2.2vh]"
           >
             <h3 className="font-bebas text-[3.2vh] tracking-[.06em] text-cream mb-[2.5vh]">Résumé</h3>
 
@@ -171,14 +171,14 @@ export default function Cart() {
               </div>
               <div className="flex justify-between">
                 <span className="text-[1.4vh] font-light text-muted tracking-[.06em]">Livraison</span>
-                <span className="font-space text-[1.3vh] text-gold tracking-[.1em] uppercase">
+                <span className="font-space text-[1.3vh] text-gold tracking-widest uppercase">
                   {totalPrice >= 150 ? 'Offerte' : '9€'}
                 </span>
               </div>
             </div>
 
             <div className="flex justify-between mb-[3vh]">
-              <span className="text-[1.4vh] font-semibold text-cream tracking-[.1em] uppercase">Total</span>
+              <span className="text-[1.4vh] font-semibold text-cream tracking-widest uppercase">Total</span>
               <span className="font-bebas text-[3.2vh] text-gold">
                 {totalPrice >= 150 ? totalPrice : totalPrice + 9}€
               </span>

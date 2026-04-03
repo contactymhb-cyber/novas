@@ -9,7 +9,7 @@ export default function Instagram() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="text-center pt-[8vh] px-[3.4vw] pb-[3vh] max-md:pt-[4.5vh] max-md:px-5 max-md:pb-[2vh]"
+        className="text-center pt-[8vh] px-[3.4vw] pb-[3vh] max-md:pt-[4.5vh] max-md:px-[1.9vh] max-md:pb-[2vh]"
       >
         <p className="font-space text-[1.3vh] tracking-[.24em] text-[#777] uppercase mb-[0.8vh]">
           @novax.studio
@@ -34,7 +34,7 @@ export default function Instagram() {
               src={src}
               alt={`Instagram ${i + 1}`}
               loading="lazy"
-              className="w-full h-full object-cover brightness-[.7] saturate-[.6] transition-all duration-[400ms] group-hover:brightness-[.9] group-hover:saturate-[.8] group-hover:scale-105"
+              className="w-full h-full object-cover brightness-[.7] saturate-[.6] transition-all duration-400 group-hover:brightness-[.9] group-hover:saturate-[.8] group-hover:scale-105"
             />
           </motion.a>
         ))}

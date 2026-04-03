@@ -63,7 +63,7 @@ export default function Product() {
     <>
     <div className="min-h-screen">
       {/* Breadcrumb */}
-      <div className="px-[3.4vw] pt-[2.5vh] pb-[1vh] max-lg:px-7 max-md:px-5 max-md:pt-[2vh]">
+      <div className="px-[3.4vw] pt-[2.5vh] pb-[1vh] max-lg:px-[2.6vh] max-md:px-[1.9vh] max-md:pt-[2vh]">
         <div className="flex gap-[0.6vh] items-center font-space text-[1.2vh] tracking-[.14em] text-muted-dark uppercase">
           <Link to="/" className="hover:text-cream transition-colors">Accueil</Link>
           <span>/</span>
@@ -80,7 +80,7 @@ export default function Product() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6 }}
-          className="bg-surface flex items-center justify-center p-8 max-md:aspect-square"
+          className="bg-surface flex items-center justify-center p-[3vh] max-md:aspect-square"
         >
           <img
             src={product.image}
@@ -94,7 +94,7 @@ export default function Product() {
           initial={{ opacity: 0, x: 30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="px-[3.4vw] py-[3.4vw] flex flex-col justify-center max-lg:px-[2.8vw] max-md:px-5 max-md:py-[4vh]"
+          className="px-[3.4vw] py-[3.4vw] flex flex-col justify-center max-lg:px-[2.8vw] max-md:px-[1.9vh] max-md:py-[4vh]"
         >
           {product.badge && (
             <span className={`inline-block self-start font-space text-[1.1vh] tracking-[.14em] px-[0.8vw] py-[0.5vh] uppercase border mb-[1.5vh] ${
@@ -121,7 +121,7 @@ export default function Product() {
             )}
           </div>
 
-          <p className="text-[1.6vh] font-light text-muted leading-[2] tracking-[.06em] mb-[3vh]">
+          <p className="text-[1.6vh] font-light text-muted leading-loose tracking-[.06em] mb-[3vh]">
             {product.description}
           </p>
 
@@ -188,7 +188,7 @@ export default function Product() {
       {/* Related Products */}
       {related.length > 0 && (
         <>
-          <div className="px-[3.4vw] pt-[7vh] pb-[2.5vh] max-lg:px-7 max-md:px-5 max-md:pt-[4.5vh] max-md:pb-[2vh]">
+          <div className="px-[3.4vw] pt-[7vh] pb-[2.5vh] max-lg:px-[2.6vh] max-md:px-[1.9vh] max-md:pt-[4.5vh] max-md:pb-[2vh]">
             <h2 className="font-bebas text-[4vh] tracking-[.06em] text-cream">
               Vous aimerez aussi <em className="text-gold not-italic">—</em>
             </h2>

@@ -19,7 +19,7 @@ export default function Newsletter() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6 }}
-      className="bg-gradient-to-br from-[#0d0c0a] to-[#060605] px-[3.4vw] py-[8vh] border-t border-border text-center max-lg:px-7 max-lg:py-[6vh] max-md:px-5 max-md:py-[5vh]"
+      className="bg-linear-to-br from-[#0d0c0a] to-[#060605] px-[3.4vw] py-[8vh] border-t border-border text-center max-lg:px-[2.6vh] max-lg:py-[6vh] max-md:px-[1.9vh] max-md:py-[5vh]"
     >
       <span className="font-space text-[1.3vh] tracking-[.26em] text-gold uppercase block mb-[1vh]">
         Newsletter
@@ -27,7 +27,7 @@ export default function Newsletter() {
       <h3 className="font-cormorant text-[clamp(28px,4vw,48px)] font-light tracking-[.06em] text-cream mb-[1vh]">
         Restez dans la <em className="italic text-gold">boucle</em>
       </h3>
-      <p className="text-[1.5vh] font-light text-[#777] tracking-[.1em] mb-[3vh]">
+      <p className="text-[1.5vh] font-light text-[#777] tracking-widest mb-[3vh]">
         Accès anticipé aux drops, contenus exclusifs et invitations privées.
       </p>
 
@@ -40,14 +40,14 @@ export default function Newsletter() {
           Merci pour votre inscription ✓
         </motion.p>
       ) : (
-        <form onSubmit={handleSubmit} className="flex max-w-[460px] mx-auto max-md:flex-col max-md:max-w-full">
+        <form onSubmit={handleSubmit} className="flex max-w-115 mx-auto max-md:flex-col max-md:max-w-full">
           <input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Votre adresse email"
             required
-            className="flex-1 px-[1.4vw] py-[1.8vh] text-[1.4vh] tracking-[.1em] border-none border-b border-[#333] bg-transparent text-cream outline-none font-montserrat placeholder:text-[#555] max-md:px-0"
+            className="flex-1 px-[1.4vw] py-[1.8vh] text-[1.4vh] tracking-widest border-none border-b border-[#333] bg-transparent text-cream outline-none font-montserrat placeholder:text-[#555] max-md:px-0"
           />
           <button
             type="submit"

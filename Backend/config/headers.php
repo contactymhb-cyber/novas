@@ -14,7 +14,12 @@ if (file_exists($envFile)) {
     }
 }
 
-$corsOrigin = $_ENV['CORS_ORIGIN'] ?? 'http://localhost:5173';
+$allowedOrigins = array_filter(array_map('trim', explode(',', $_ENV['CORS_ORIGIN'] ?? 'http://localhost:5173,http://localhost')));
+
+$requestOrigin = $_SERVER['HTTP_ORIGIN'] ?? '';
+// Allow any localhost port in development
+$isLocalhost = (bool) preg_match('#^https?://localhost(:\d+)?$#', $requestOrigin);
+$corsOrigin = ($isLocalhost || in_array($requestOrigin, $allowedOrigins, true)) ? $requestOrigin : $allowedOrigins[0];
 
 header("Access-Control-Allow-Origin: $corsOrigin");
 header("Access-Control-Allow-Headers: Content-Type, Authorization");

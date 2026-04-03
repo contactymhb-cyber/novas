@@ -35,7 +35,7 @@ export default function ProductCard({ product, featured = false }) {
         {/* Image */}
         <div
           className={`overflow-hidden relative bg-surface flex items-center justify-center ${
-            featured ? 'h-[52vh] max-lg:h-[36vh] max-md:h-[50vw]' : 'aspect-[3/4] max-md:aspect-square'
+            featured ? 'h-[52vh] max-lg:h-[36vh] max-md:h-[50vw]' : 'aspect-3/4 max-md:aspect-square'
           }`}
         >
           <img
@@ -45,7 +45,7 @@ export default function ProductCard({ product, featured = false }) {
             className={`w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.04] ${
               featured
                 ? 'object-cover brightness-50 saturate-50 group-hover:brightness-[.6] group-hover:saturate-[.6]'
-                : 'object-contain p-4 brightness-[.92] saturate-[.8] group-hover:brightness-100 group-hover:saturate-[.9]'
+                : 'object-contain p-[1.5vh] brightness-[.92] saturate-[.8] group-hover:brightness-100 group-hover:saturate-[.9]'
             }`}
           />
 
@@ -73,16 +73,16 @@ export default function ProductCard({ product, featured = false }) {
 
         {/* Info */}
         <div className="px-[1.2vw] py-[1.4vh] pb-[1.8vh] border-t border-surface-light max-md:px-[3vw] max-md:py-[1.2vh] max-md:pb-[1.6vh]">
-          <p className="text-[1.4vh] font-semibold tracking-[.1em] uppercase text-cream mb-[0.4vh] max-md:text-[1.3vh] max-md:tracking-[.08em]">
+          <p className="text-[1.4vh] font-semibold tracking-widest uppercase text-cream mb-[0.4vh] max-md:text-[1.3vh] max-md:tracking-[.08em]">
             {product.name}
           </p>
-          <p className="font-space text-[1.1vh] text-muted-dark tracking-[.1em] uppercase mb-[1.2vh] max-md:hidden">
+          <p className="font-space text-[1.1vh] text-muted-dark tracking-widest uppercase mb-[1.2vh] max-md:hidden">
             {product.subtitle}
           </p>
           <div className="flex items-center justify-between">
             <span className="font-bebas text-[2.5vh] tracking-[.04em] text-cream max-md:text-[2.2vh]">
               {product.oldPrice && (
-                <s className="text-[1.9vh] text-muted-darker mr-1">{product.oldPrice}€</s>
+                <s className="text-[1.9vh] text-muted-darker mr-[0.4vh]">{product.oldPrice}€</s>
               )}
               {product.price}€
             </span>

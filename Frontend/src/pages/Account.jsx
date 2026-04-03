@@ -21,7 +21,7 @@ export default function Account() {
   }
 
   return (
-    <div className="min-h-[80vh] px-[3.4vw] py-[6vh] max-lg:px-7 max-md:px-5 max-md:py-[4vh]">
+    <div className="min-h-[80vh] px-[3.4vw] py-[6vh] max-lg:px-[2.6vh] max-md:px-[1.9vh] max-md:py-[4vh]">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -34,7 +34,7 @@ export default function Account() {
           Bienvenue, {user?.prenom || user?.email}
         </p>
 
-        <div className="grid grid-cols-3 gap-[1px] bg-surface-light max-md:grid-cols-1">
+        <div className="grid grid-cols-3 gap-px bg-surface-light max-md:grid-cols-1">
           {[
             { title: 'Profil', desc: `Email: ${user?.email}`, detail: `${user?.prenom || ''} ${user?.nom || ''}` },
             { title: 'Panier', desc: `${totalItems} article${totalItems !== 1 ? 's' : ''}`, detail: `Total: ${totalPrice}€` },
@@ -49,29 +49,29 @@ export default function Account() {
         </div>
 
         {orders.length > 0 && (
-          <div className="mt-8 bg-gradient-to-br from-[#0e0c0a] to-noir border border-border overflow-hidden">
-            <div className="px-6 py-4 border-b border-border">
-              <h2 className="font-bebas text-[22px] tracking-[.06em] text-cream">Mes commandes</h2>
+          <div className="mt-[3vh] bg-linear-to-br from-[#0e0c0a] to-noir border border-border overflow-hidden">
+            <div className="px-[2.2vh] py-[1.5vh] border-b border-border">
+              <h2 className="font-bebas text-[2.1vh] tracking-[.06em] text-cream">Mes commandes</h2>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
                   <tr className="border-b border-border">
                     {['Référence', 'Articles', 'Total', 'Statut', 'Date'].map((h) => (
-                      <th key={h} className="px-6 py-3 text-left font-space text-[8px] tracking-[.18em] text-muted-dark uppercase font-medium">{h}</th>
+                      <th key={h} className="px-[2.2vh] py-[1.1vh] text-left font-space text-[0.8vh] tracking-[.18em] text-muted-dark uppercase font-medium">{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   {orders.map((o) => (
                     <tr key={o.id} className="border-b border-border/50">
-                      <td className="px-6 py-3 font-space text-[11px] tracking-[.08em] text-gold font-semibold">{o.reference}</td>
-                      <td className="px-6 py-3 font-space text-[11px] text-cream">{o.items_count}</td>
-                      <td className="px-6 py-3 font-bebas text-[18px] text-cream">{o.total}€</td>
-                      <td className="px-6 py-3">
-                        <span className="font-space text-[8px] tracking-[.14em] uppercase text-muted">{o.status}</span>
+                      <td className="px-[2.2vh] py-[1.1vh] font-space text-[1vh] tracking-[.08em] text-gold font-semibold">{o.reference}</td>
+                      <td className="px-[2.2vh] py-[1.1vh] font-space text-[1vh] text-cream">{o.items_count}</td>
+                      <td className="px-[2.2vh] py-[1.1vh] font-bebas text-[1.7vh] text-cream">{o.total}€</td>
+                      <td className="px-[2.2vh] py-[1.1vh]">
+                        <span className="font-space text-[0.8vh] tracking-[.14em] uppercase text-muted">{o.status}</span>
                       </td>
-                      <td className="px-6 py-3 font-space text-[9px] text-muted">{new Date(o.created_at).toLocaleDateString('fr-FR')}</td>
+                      <td className="px-[2.2vh] py-[1.1vh] font-space text-[0.9vh] text-muted">{new Date(o.created_at).toLocaleDateString('fr-FR')}</td>
                     </tr>
                   ))}
                 </tbody>

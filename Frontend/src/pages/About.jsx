@@ -30,7 +30,7 @@ export default function About() {
       </div>
 
       {/* Content */}
-      <div className="max-w-[800px] mx-auto px-[3.4vw] py-[7vh] max-lg:px-7 max-md:px-5 max-md:py-[5vh]">
+      <div className="max-w-200 mx-auto px-[3.4vw] py-[7vh] max-lg:px-[2.6vh] max-md:px-[1.9vh] max-md:py-[5vh]">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -86,7 +86,7 @@ export default function About() {
             <div key={i} className="text-center">
               <span className="font-bebas text-[5.4vh] text-gold block mb-[0.8vh]">0{i + 1}</span>
               <h3 className="font-bebas text-[2.8vh] tracking-[.08em] text-cream uppercase mb-[1vh]">{value.title}</h3>
-              <p className="text-[1.4vh] font-light text-muted leading-[2] tracking-[.06em]">{value.desc}</p>
+              <p className="text-[1.4vh] font-light text-muted leading-loose tracking-[.06em]">{value.desc}</p>
             </div>
           ))}
         </motion.div>

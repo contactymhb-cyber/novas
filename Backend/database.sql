@@ -76,6 +76,17 @@ CREATE TABLE IF NOT EXISTS stats (
 -- Initialize stats row
 INSERT INTO stats (id) VALUES (1);
 
+-- ---- HOMEPAGE SECTIONS (nouveautés / bestsellers) ----
+CREATE TABLE IF NOT EXISTS homepage_sections (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    section ENUM('nouveautes', 'bestsellers') NOT NULL,
+    item_id INT NOT NULL,
+    position INT NOT NULL DEFAULT 0,
+    role ENUM('main', 'secondary') DEFAULT 'secondary',
+    FOREIGN KEY (item_id) REFERENCES items(id) ON DELETE CASCADE,
+    UNIQUE KEY unique_section_item (section, item_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 
 -- ============================================================
 -- TRIGGERS

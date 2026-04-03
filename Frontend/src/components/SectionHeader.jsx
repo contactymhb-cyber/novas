@@ -8,7 +8,7 @@ export default function SectionHeader({ title, accent = '—', linkText = 'Voir 
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
-      className={`flex items-baseline justify-between px-[3.4vw] pt-[7vh] pb-[2.5vh] max-lg:px-7 max-lg:pt-[5vh] max-lg:pb-[2vh] max-md:px-5 max-md:pt-[4vh] max-md:pb-[1.5vh] ${className}`}
+      className={`flex items-baseline justify-between px-[3.4vw] pt-[7vh] pb-[2.5vh] max-lg:px-[2.6vh] max-lg:pt-[5vh] max-lg:pb-[2vh] max-md:px-[1.9vh] max-md:pt-[4vh] max-md:pb-[1.5vh] ${className}`}
     >
       <h2 className="font-bebas text-[5.4vh] tracking-[.06em] text-cream max-md:text-[clamp(28px,9vw,40px)]">
         {title} <em className="text-gold not-italic">{accent}</em>

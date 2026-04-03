@@ -41,38 +41,38 @@ export default function Commandes() {
   }
 
   return (
-    <div className="p-8 max-md:p-5">
+    <div className="p-[3vh] max-md:p-[1.9vh]">
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
-        <h1 className="font-bebas text-[clamp(32px,4vw,48px)] tracking-[.06em] text-cream leading-none mb-1">
+        <h1 className="font-bebas text-[4vh] tracking-[.06em] text-cream leading-none mb-[0.4vh]">
           Commandes
         </h1>
-        <p className="font-space text-[9px] tracking-[.2em] text-muted uppercase mb-8">
+        <p className="font-space text-[2vh] tracking-[.2em] text-muted uppercase mb-[3vh]">
           Gestion des commandes clients
         </p>
 
         {/* Stats */}
-        <div className="grid grid-cols-4 gap-4 mb-8 max-lg:grid-cols-2 max-md:grid-cols-1">
+        <div className="grid grid-cols-4 mb-[3vh] max-lg:grid-cols-2 max-md:grid-cols-1">
           {stats.map((stat, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: i * 0.08 }}
-              className="bg-gradient-to-br from-[#0e0c0a] to-noir border border-border p-6"
+              className="bg-linear-to-br from-[#0e0c0a] to-noir border border-border p-[2.2vh]"
             >
-              <span className="font-space text-[8px] tracking-[.18em] text-muted-dark uppercase block mb-3">{stat.label}</span>
-              <span className={`font-bebas text-[36px] tracking-[.04em] block leading-none ${stat.accent ? 'text-gold' : 'text-cream'}`}>{stat.value}</span>
+              <span className="font-space text-[1.5vh] text-center tracking-[.18em] text-muted-dark uppercase block mb-[1.1vh]">{stat.label}</span>
+              <span className={`font-bebas text-[3vh] text-center tracking-[.04em] block leading-none ${stat.accent ? 'text-gold' : 'text-cream'}`}>{stat.value}</span>
             </motion.div>
           ))}
         </div>
 
         {/* Filter tabs */}
-        <div className="flex gap-2 mb-6 flex-wrap">
+        <div className="grid grid-cols-6 mb-[2.2vh] flex-wrap">
           {statusOptions.map((s) => (
             <button
               key={s}
               onClick={() => setFilter(s)}
-              className={`font-space text-[8px] tracking-[.14em] uppercase px-4 py-2 border transition-all cursor-pointer bg-transparent ${
+              className={`font-space text-[1.5vh] tracking-[.14em] uppercase px-[1.5vh] py-[0.8vh] border transition-all cursor-pointer bg-transparent ${
                 filter === s ? 'border-gold text-gold' : 'border-border text-muted hover:border-cream hover:text-cream'
               }`}
             >
@@ -82,13 +82,13 @@ export default function Commandes() {
         </div>
 
         {/* Orders table */}
-        <div className="bg-gradient-to-br from-[#0e0c0a] to-noir border border-border overflow-hidden">
+        <div className="bg-linear-to-br from-[#0e0c0a] to-noir border border-border overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
                 <tr className="border-b border-border">
                   {['N° Commande', 'Client', 'Articles', 'Total', 'Statut', 'Date', 'Actions'].map((h) => (
-                    <th key={h} className="px-5 py-3 text-left font-space text-[8px] tracking-[.18em] text-muted-dark uppercase font-medium">
+                    <th key={h} className="px-[2.2vh] py-[1.1vh] text-center font-space text-[2vh] tracking-[.18em] text-muted-dark uppercase font-medium">
                       {h}
                     </th>
                   ))}
@@ -107,32 +107,32 @@ export default function Commandes() {
                         exit={{ opacity: 0, height: 0 }}
                         className="border-b border-border/50 hover:bg-surface/20 transition-colors"
                       >
-                        <td className="px-5 py-4">
-                          <span className="font-space text-[11px] tracking-[.08em] text-gold font-semibold">{order.reference}</span>
+                        <td className="px-[2.2vh] py-[1.5vh] text-center">
+                          <span className="font-space text-[1.5vh] tracking-[.08em] text-gold font-semibold">{order.reference}</span>
                         </td>
-                        <td className="px-5 py-4">
-                          <p className="text-[11px] font-semibold tracking-[.06em] text-cream">{order.customer}</p>
-                          <p className="font-space text-[8px] text-muted-dark tracking-[.08em]">{order.user_email}</p>
+                        <td className="px-[2.2vh] py-[1.5vh] text-center">
+                          <p className="text-[1.5vh] font-semibold tracking-[.06em] text-cream">{order.customer}</p>
+                          <p className="font-space text-[1.5vh] text-muted-dark tracking-[.08em]">{order.user_email}</p>
                         </td>
-                        <td className="px-5 py-4">
-                          <span className="font-space text-[11px] text-cream">{order.items_count}</span>
+                        <td className="px-[2.2vh] py-[1.5vh] text-center">
+                          <span className="font-space text-[1.5vh] text-cream">{order.items_count}</span>
                         </td>
-                        <td className="px-5 py-4">
-                          <span className="font-bebas text-[18px] text-cream">{order.total}€</span>
+                        <td className="px-[2.2vh] py-[1.5vh] text-center">
+                          <span className="font-bebas text-[1.7vh] text-cream">{order.total}€</span>
                         </td>
-                        <td className="px-5 py-4">
-                          <span className={`font-space text-[7px] tracking-[.14em] px-2 py-1 uppercase border ${sc.color}`}>
+                        <td className="px-[2.2vh] py-[1.5vh] text-center">
+                          <span className={`font-space text-[1.5vh] tracking-[.14em] px-[0.8vh] py-[0.4vh] uppercase border ${sc.color}`}>
                             {sc.label}
                           </span>
                         </td>
-                        <td className="px-5 py-4">
-                          <span className="font-space text-[9px] tracking-[.06em] text-muted">{new Date(order.created_at).toLocaleDateString('fr-FR')}</span>
+                        <td className="px-[2.2vh] py-[1.5vh] text-center">
+                          <span className="font-space text-[1.5vh] tracking-[.06em] text-muted">{new Date(order.created_at).toLocaleDateString('fr-FR')}</span>
                         </td>
-                        <td className="px-5 py-4">
-                          <div className="flex gap-2">
+                        <td className="px-[2.2vh] py-[1.5vh] text-center">
+                          <div className="flex gap-[0.8vh] justify-center">
                             <button
                               onClick={() => setSelectedOrder(order)}
-                              className="font-space text-[8px] tracking-[.12em] text-gold uppercase bg-transparent border border-gold px-3 py-1.5 cursor-pointer transition-all hover:bg-gold hover:text-black"
+                              className="font-space text-[1.5vh] tracking-[.12em] text-gold uppercase bg-transparent border border-gold px-[1.1vh] py-[0.6vh] cursor-pointer transition-all hover:bg-gold hover:text-black"
                             >
                               Détails
                             </button>
@@ -146,7 +146,7 @@ export default function Commandes() {
             </table>
           </div>
           {filtered.length === 0 && (
-            <p className="font-space text-[9px] text-muted-dark text-center py-10 tracking-[.1em]">
+            <p className="font-space text-[1.5vh] text-muted-dark text-center py-[3.7vh] tracking-widest">
               Aucune commande correspondante
             </p>
           )}
@@ -159,7 +159,7 @@ export default function Commandes() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 flex items-center justify-center p-4"
+              className="fixed inset-0 z-50 flex items-center justify-center p-[1.5vh]"
               onClick={() => setSelectedOrder(null)}
             >
               <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
@@ -168,54 +168,54 @@ export default function Commandes() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.2 }}
-                className="relative bg-noir-card border border-border p-8 w-full max-w-[520px] max-h-[80vh] overflow-y-auto"
+                className="relative bg-noir-card border border-border p-[3vh] w-full max-w-130 max-h-[80vh] overflow-y-auto"
                 onClick={(e) => e.stopPropagation()}
               >
                 <button
                   onClick={() => setSelectedOrder(null)}
-                  className="absolute top-4 right-4 text-[18px] text-muted hover:text-cream bg-transparent border-none cursor-pointer transition-colors"
+                  className="absolute top-4 right-4 text-[1.7vh] text-muted hover:text-cream bg-transparent border-none cursor-pointer transition-colors"
                 >
                   ×
                 </button>
 
-                <h3 className="font-bebas text-[28px] tracking-[.06em] text-cream mb-1">
+                <h3 className="font-bebas text-[2.6vh] tracking-[.06em] text-cream mb-[0.4vh]">
                   Commande {selectedOrder.reference}
                 </h3>
-                <p className="font-space text-[8px] tracking-[.14em] text-muted-dark uppercase mb-6">{new Date(selectedOrder.created_at).toLocaleDateString('fr-FR')}</p>
+                <p className="font-space text-[0.8vh] tracking-[.14em] text-muted-dark uppercase mb-[2.2vh]">{new Date(selectedOrder.created_at).toLocaleDateString('fr-FR')}</p>
 
-                <div className="space-y-4 mb-6">
+                <div className="space-y-[1.5vh] mb-[2.2vh]">
                   <div>
-                    <span className="font-space text-[8px] tracking-[.14em] text-muted-dark uppercase block mb-1">Client</span>
-                    <p className="text-[13px] text-cream font-medium">{selectedOrder.customer}</p>
-                    <p className="font-space text-[10px] text-muted tracking-[.06em]">{selectedOrder.user_email}</p>
+                    <span className="font-space text-[0.8vh] tracking-[.14em] text-muted-dark uppercase block mb-[0.4vh]">Client</span>
+                    <p className="text-[1.2vh] text-cream font-medium">{selectedOrder.customer}</p>
+                    <p className="font-space text-[1vh] text-muted tracking-[.06em]">{selectedOrder.user_email}</p>
                   </div>
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-2 gap-[1.5vh]">
                     <div>
-                      <span className="font-space text-[8px] tracking-[.14em] text-muted-dark uppercase block mb-1">Articles</span>
-                      <p className="font-bebas text-[24px] text-cream">{selectedOrder.items_count}</p>
+                      <span className="font-space text-[0.8vh] tracking-[.14em] text-muted-dark uppercase block mb-[0.4vh]">Articles</span>
+                      <p className="font-bebas text-[2.2vh] text-cream">{selectedOrder.items_count}</p>
                     </div>
                     <div>
-                      <span className="font-space text-[8px] tracking-[.14em] text-muted-dark uppercase block mb-1">Total</span>
-                      <p className="font-bebas text-[24px] text-gold">{selectedOrder.total}€</p>
+                      <span className="font-space text-[0.8vh] tracking-[.14em] text-muted-dark uppercase block mb-[0.4vh]">Total</span>
+                      <p className="font-bebas text-[2.2vh] text-gold">{selectedOrder.total}€</p>
                     </div>
                   </div>
                   <div>
-                    <span className="font-space text-[8px] tracking-[.14em] text-muted-dark uppercase block mb-2">Statut</span>
-                    <span className={`font-space text-[8px] tracking-[.14em] px-3 py-1.5 uppercase border ${statusConfig[selectedOrder.status].color}`}>
+                    <span className="font-space text-[0.8vh] tracking-[.14em] text-muted-dark uppercase block mb-[0.8vh]">Statut</span>
+                    <span className={`font-space text-[0.8vh] tracking-[.14em] px-[1.1vh] py-[0.6vh] uppercase border ${statusConfig[selectedOrder.status].color}`}>
                       {statusConfig[selectedOrder.status].label}
                     </span>
                   </div>
                 </div>
 
-                <div className="border-t border-border pt-5">
-                  <span className="font-space text-[8px] tracking-[.14em] text-muted-dark uppercase block mb-3">Changer le statut</span>
-                  <div className="flex gap-2 flex-wrap">
+                <div className="border-t border-border pt-[1.9vh]">
+                  <span className="font-space text-[0.8vh] tracking-[.14em] text-muted-dark uppercase block mb-[1.1vh]">Changer le statut</span>
+                  <div className="flex gap-[0.8vh] flex-wrap">
                     {Object.entries(statusConfig).map(([key, cfg]) => (
                       <button
                         key={key}
                         onClick={() => handleUpdateStatus(selectedOrder.id, key)}
                         disabled={selectedOrder.status === key}
-                        className={`font-space text-[8px] tracking-[.12em] uppercase px-3 py-1.5 border cursor-pointer transition-all bg-transparent ${
+                        className={`font-space text-[0.8vh] tracking-[.12em] uppercase px-[1.1vh] py-[0.6vh] border cursor-pointer transition-all bg-transparent ${
                           selectedOrder.status === key
                             ? 'border-gold text-gold opacity-50 cursor-not-allowed'
                             : 'border-border text-muted hover:border-cream hover:text-cream'

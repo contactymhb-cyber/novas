@@ -25,18 +25,18 @@ export default function Shop() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6 }}
-        className="px-[3.4vw] pt-[6vh] pb-[2vh] max-lg:px-7 max-md:px-5 max-md:pt-[4vh] max-md:pb-[1.5vh]"
+        className="px-[3.4vw] pt-[6vh] pb-[2vh] max-lg:px-[2.6vh] max-md:px-[1.9vh] max-md:pt-[4vh] max-md:pb-[1.5vh]"
       >
         <h1 className="font-bebas text-[clamp(48px,8vw,80px)] tracking-[.06em] text-cream leading-[.92]">
           Collections <em className="text-gold not-italic">—</em>
         </h1>
-        <p className="mt-[1vh] text-[1.5vh] font-light text-muted tracking-[.1em] max-w-[400px]">
+        <p className="mt-[1vh] text-[1.5vh] font-light text-muted tracking-widest max-w-100">
           Explorez l'ensemble de nos pièces. Éditions limitées, confection européenne.
         </p>
       </motion.div>
 
       {/* Filters — card style */}
-      <div className="px-[3.4vw] pb-[3vh] grid grid-cols-6 gap-3 max-lg:grid-cols-3 max-md:grid-cols-2 max-lg:px-7 max-md:px-5">
+      <div className="px-[3.4vw] pb-[3vh] grid grid-cols-6 gap-[1.1vh] max-lg:grid-cols-3 max-md:grid-cols-2 max-lg:px-[2.6vh] max-md:px-[1.9vh]">
         {categories.map((cat) => {
           const count = cat === 'Tout'
             ? allProducts.length
@@ -45,14 +45,14 @@ export default function Shop() {
             <button
               key={cat}
               onClick={() => setActive(cat)}
-              className={`text-left bg-gradient-to-br from-[#0e0c0a] to-noir border p-4 cursor-pointer transition-all duration-200 ${
+              className={`text-left bg-linear-to-br from-[#0e0c0a] to-noir border p-[1.5vh] cursor-pointer transition-all duration-200 ${
                 active === cat
                   ? 'border-gold'
                   : 'border-border hover:border-border-light'
               }`}
             >
-              <span className="font-space text-[8px] tracking-[.18em] text-muted-dark uppercase block mb-2">{count} articles</span>
-              <span className={`font-bebas text-[22px] tracking-[.04em] block leading-none ${
+              <span className="font-space text-[0.8vh] tracking-[.18em] text-muted-dark uppercase block mb-[0.8vh]">{count} articles</span>
+              <span className={`font-bebas text-[2.1vh] tracking-[.04em] block leading-none ${
                 active === cat ? 'text-gold' : 'text-cream'
               }`}>{cat}</span>
             </button>
@@ -68,7 +68,7 @@ export default function Shop() {
       </div>
 
       {filtered.length === 0 && (
-        <div className="text-center py-20">
+        <div className="text-center py-[7.4vh]">
           <p className="font-space text-[1.4vh] tracking-[.2em] text-muted uppercase">
             Aucun produit dans cette catégorie
           </p>

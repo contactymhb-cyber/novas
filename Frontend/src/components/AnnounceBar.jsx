@@ -26,7 +26,7 @@ function MessageSet() {
 
 export default function AnnounceBar() {
   return (
-    <div className="bg-noir-card border-b border-border overflow-hidden whitespace-nowrap py-[1.4vh] min-h-[32px]">
+    <div className="bg-noir-card border-b border-border overflow-hidden whitespace-nowrap py-[1.4vh] min-h-8">
       <div className="inline-flex animate-marquee w-max">
         <div className="inline-flex shrink-0">
           <MessageSet />

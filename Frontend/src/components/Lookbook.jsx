@@ -19,9 +19,9 @@ export default function Lookbook() {
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.7 }}
-        className="px-[3.4vw] py-[8vh] flex flex-col justify-center bg-gradient-to-br from-[#0e0c0a] to-[#060605] border-l border-border max-lg:px-[2.5vw] max-lg:py-[5vh] max-md:px-5 max-md:py-[3.5vh] max-md:pb-[4.5vh] max-md:border-l-0 max-md:border-t max-md:border-border"
+        className="px-[3.4vw] py-[8vh] flex flex-col justify-center bg-linear-to-br from-[#0e0c0a] to-[#060605] border-l border-border max-lg:px-[2.5vw] max-lg:py-[5vh] max-md:px-[1.9vh] max-md:py-[3.5vh] max-md:pb-[4.5vh] max-md:border-l-0 max-md:border-t max-md:border-border"
       >
-        <div className="font-space text-[1.3vh] tracking-[.26em] text-gold uppercase mb-[2vh] flex items-center gap-[14px]">
+        <div className="font-space text-[1.3vh] tracking-[.26em] text-gold uppercase mb-[2vh] flex items-center gap-3.5">
           <span className="w-6 h-px bg-gold" />
           Lookbook SS26
         </div>
@@ -30,7 +30,7 @@ export default function Lookbook() {
           L'élégance naît de la <em className="italic text-gold">simplicité</em>
         </h3>
 
-        <p className="text-[1.5vh] font-light text-muted leading-[2] tracking-[.08em] mb-[3.5vh] max-w-[360px] max-md:max-w-full max-md:mb-[3vh]">
+        <p className="text-[1.5vh] font-light text-muted leading-loose tracking-[.08em] mb-[3.5vh] max-w-90 max-md:max-w-full max-md:mb-[3vh]">
           Découvrez notre vision pour la saison. Des silhouettes épurées,
           des matières nobles, une attitude résolument contemporaine.
         </p>

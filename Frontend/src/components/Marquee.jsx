@@ -18,7 +18,7 @@ export default function Marquee() {
         {words.map((word, i) => (
           <span
             key={i}
-            className={`font-bebas text-[clamp(28px,4.5vw,52px)] tracking-[.1em] uppercase px-9 max-md:text-[clamp(22px,7vw,34px)] max-md:px-[22px] ${
+            className={`font-bebas text-[clamp(28px,4.5vw,52px)] tracking-widest uppercase px-[3.3vh] max-md:text-[clamp(22px,7vw,34px)] max-md:px-[22px] ${
               word.gold
                 ? 'text-gold'
                 : 'text-transparent [-webkit-text-stroke:1px_#333]'

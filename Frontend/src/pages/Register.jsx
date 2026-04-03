@@ -25,17 +25,17 @@ export default function Register() {
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6 }}
-          className="relative z-[1]"
+          className="relative z-1"
         >
           <Link to="/" className="font-bebas text-[5vh] tracking-[.12em] text-surface/80 block mb-[4vh] max-md:text-[3.5vh] max-md:mb-[2vh]">
             NOVA X
           </Link>
 
-          <h2 className="font-cormorant text-[clamp(28px,3.5vw,48px)] font-light text-surface leading-[1.25] mb-[3vh] max-md:text-[clamp(22px,6vw,32px)] max-md:mb-[2vh]">
+          <h2 className="font-cormorant text-[clamp(28px,3.5vw,48px)] font-light text-surface leading-tight mb-[3vh] max-md:text-[clamp(22px,6vw,32px)] max-md:mb-[2vh]">
             Rejoignez une communauté qui redéfinit le <em className="italic text-surface/70">style contemporain</em>.
           </h2>
 
-          <p className="text-[1.5vh] font-light text-surface/60 leading-[2] tracking-[.06em] max-w-[380px] mb-[4vh] max-md:mb-[2vh] max-md:max-w-full">
+          <p className="text-[1.5vh] font-light text-surface/60 leading-loose tracking-[.06em] max-w-95 mb-[4vh] max-md:mb-[2vh] max-md:max-w-full">
             Accédez en avant-première aux drops exclusifs, profitez de la livraison offerte dès 150€ et rejoignez un univers où chaque pièce raconte une histoire.
           </p>
 
@@ -60,7 +60,7 @@ export default function Register() {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, delay: 0.15 }}
-          className="w-full max-w-[420px]"
+          className="w-full max-w-105"
         >
           <div className="mb-[5vh]">
             <p className="font-space text-[1.2vh] tracking-[.26em] text-gold uppercase mb-[1.5vh] flex items-center gap-[1vh]">

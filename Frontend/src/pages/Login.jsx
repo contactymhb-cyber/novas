@@ -56,7 +56,7 @@ export default function Login() {
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6 }}
-          className="relative z-[1]"
+          className="relative z-1"
         >
           <Link to="/" className="font-bebas text-[5vh] tracking-[.12em] text-surface/80 block mb-[4vh] max-md:text-[3.5vh] max-md:mb-[2vh]">
             NOVA X
@@ -72,19 +72,19 @@ export default function Login() {
             >
               {mode === 'login' ? (
                 <>
-                  <h2 className="font-cormorant text-[clamp(28px,3.5vw,48px)] font-light text-surface leading-[1.25] mb-[3vh] max-md:text-[clamp(22px,6vw,32px)] max-md:mb-[2vh]">
+                  <h2 className="font-cormorant text-[clamp(28px,3.5vw,48px)] font-light text-surface leading-tight mb-[3vh] max-md:text-[clamp(22px,6vw,32px)] max-md:mb-[2vh]">
                     L'intersection parfaite entre le <em className="italic text-surface/70">streetwear</em> et le <em className="italic text-surface/70">luxe discret</em>.
                   </h2>
-                  <p className="text-[1.5vh] font-light text-surface/60 leading-[2] tracking-[.06em] max-w-[380px] mb-[4vh] max-md:mb-[2vh] max-md:max-w-full">
+                  <p className="text-[1.5vh] font-light text-surface/60 leading-loose tracking-[.06em] max-w-95 mb-[4vh] max-md:mb-[2vh] max-md:max-w-full">
                     Nova X est née d'une conviction simple : la mode contemporaine peut être à la fois minimaliste et audacieuse. Chaque pièce est confectionnée en Europe, en édition limitée.
                   </p>
                 </>
               ) : (
                 <>
-                  <h2 className="font-cormorant text-[clamp(28px,3.5vw,48px)] font-light text-surface leading-[1.25] mb-[3vh] max-md:text-[clamp(22px,6vw,32px)] max-md:mb-[2vh]">
+                  <h2 className="font-cormorant text-[clamp(28px,3.5vw,48px)] font-light text-surface leading-tight mb-[3vh] max-md:text-[clamp(22px,6vw,32px)] max-md:mb-[2vh]">
                     Rejoignez une communauté qui redéfinit le <em className="italic text-surface/70">style contemporain</em>.
                   </h2>
-                  <p className="text-[1.5vh] font-light text-surface/60 leading-[2] tracking-[.06em] max-w-[380px] mb-[4vh] max-md:mb-[2vh] max-md:max-w-full">
+                  <p className="text-[1.5vh] font-light text-surface/60 leading-loose tracking-[.06em] max-w-95 mb-[4vh] max-md:mb-[2vh] max-md:max-w-full">
                     Accédez en avant-première aux drops exclusifs, profitez de la livraison offerte dès 150€ et rejoignez un univers où chaque pièce raconte une histoire.
                   </p>
                 </>
@@ -113,27 +113,27 @@ export default function Login() {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, delay: 0.15 }}
-          className="w-full max-w-[420px]"
+          className="w-full max-w-105"
         >
           {/* Mode toggle */}
-          <div className="grid grid-cols-2 gap-3 mb-[4vh]">
+          <div className="grid grid-cols-2 gap-[1.1vh] mb-[4vh]">
             <button
               onClick={() => switchMode('login')}
-              className={`text-left bg-gradient-to-br from-[#0e0c0a] to-noir border p-4 cursor-pointer transition-all duration-200 ${
+              className={`text-left bg-linear-to-br from-[#0e0c0a] to-noir border p-[1.5vh] cursor-pointer transition-all duration-200 ${
                 mode === 'login' ? 'border-gold' : 'border-border hover:border-border-light'
               }`}
             >
-              <span className="font-space text-[8px] tracking-[.18em] text-muted-dark uppercase block mb-1">Espace membre</span>
-              <span className={`font-bebas text-[20px] tracking-[.04em] block leading-none ${mode === 'login' ? 'text-gold' : 'text-cream'}`}>Connexion</span>
+              <span className="font-space text-[0.8vh] tracking-[.18em] text-muted-dark uppercase block mb-[0.4vh]">Espace membre</span>
+              <span className={`font-bebas text-[1.9vh] tracking-[.04em] block leading-none ${mode === 'login' ? 'text-gold' : 'text-cream'}`}>Connexion</span>
             </button>
             <button
               onClick={() => switchMode('register')}
-              className={`text-left bg-gradient-to-br from-[#0e0c0a] to-noir border p-4 cursor-pointer transition-all duration-200 ${
+              className={`text-left bg-linear-to-br from-[#0e0c0a] to-noir border p-[1.5vh] cursor-pointer transition-all duration-200 ${
                 mode === 'register' ? 'border-gold' : 'border-border hover:border-border-light'
               }`}
             >
-              <span className="font-space text-[8px] tracking-[.18em] text-muted-dark uppercase block mb-1">Nouveau membre</span>
-              <span className={`font-bebas text-[20px] tracking-[.04em] block leading-none ${mode === 'register' ? 'text-gold' : 'text-cream'}`}>Inscription</span>
+              <span className="font-space text-[0.8vh] tracking-[.18em] text-muted-dark uppercase block mb-[0.4vh]">Nouveau membre</span>
+              <span className={`font-bebas text-[1.9vh] tracking-[.04em] block leading-none ${mode === 'register' ? 'text-gold' : 'text-cream'}`}>Inscription</span>
             </button>
           </div>
 
@@ -161,7 +161,7 @@ export default function Login() {
               <form onSubmit={handleSubmit} className="space-y-[2.2vh]">
                 {mode === 'register' && (
                   <>
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-2 gap-[1.1vh]">
                       <div>
                         <label className="font-space text-[1.2vh] tracking-[.18em] text-muted-dark uppercase block mb-[1vh]">Prénom</label>
                         <input
@@ -226,7 +226,7 @@ export default function Login() {
                         placeholder="123 Rue de la Mode"
                       />
                     </div>
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-2 gap-[1.1vh]">
                       <div>
                         <label className="font-space text-[1.2vh] tracking-[.18em] text-muted-dark uppercase block mb-[1vh]">Ville</label>
                         <input
